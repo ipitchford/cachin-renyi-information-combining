@@ -1,0 +1,105 @@
+{
+  "status": "PASS",
+  "failures": [],
+  "units": "entropy divided by log(2) unless stated",
+  "alpha": "3/2",
+  "input_entropies": [
+    "log(2)/2",
+    "log(2)/2"
+  ],
+  "symbolic_checks": {
+    "R2_is_second_derivative_of_Riccati": true,
+    "R3_is_derivative_of_R2": true,
+    "Taylor_coefficients_degree_3": true,
+    "D_prime_at_zero": true,
+    "quotient_lemma_remainder": true,
+    "order_3_2_closed_form_D": true,
+    "A_series": true,
+    "erasure_threshold_expansion": true
+  },
+  "interval_decimal_precision": 70,
+  "witness_enclosures": {
+    "upper_witness_noisy_probability": [
+      "0.79880590432",
+      "0.79880590432"
+    ],
+    "lower_witness": [
+      "0.748294215378",
+      "0.748294215379"
+    ],
+    "BSC_at_half_entropy": [
+      "0.750395924252",
+      "0.750395924253"
+    ],
+    "upper_witness": [
+      "0.751193096821",
+      "0.751193096823"
+    ],
+    "lower_component_entropy": [
+      "0.230083867753",
+      "0.230083867755"
+    ],
+    "upper_component_entropy": [
+      "0.625934281777",
+      "0.625934281779"
+    ]
+  },
+  "BSC_crossover_dyadic_bracket": [
+    "200811569986137536516341673636481299/1329227995784915872903807060280344576",
+    "401623139972275073032683347272962599/2658455991569831745807614120560689152"
+  ],
+  "strict_comparison": "lower witness < pure BEC < pure BSC < upper witness",
+  "exact_two_input_minimum": {
+    "edge_root_s": [
+      "0.905290027886411",
+      "0.905290027886411"
+    ],
+    "diagonal_root_s": [
+      "0.855884473055156",
+      "0.855884473055156"
+    ],
+    "candidate_values_times_L": {
+      "vertex_bsc_b_b": [
+        "0.9984163029901",
+        "0.9984163029901"
+      ],
+      "vertices_with_a_coordinate_1": [
+        "1.0",
+        "1.0"
+      ],
+      "edge_root": [
+        "1.005379883396",
+        "1.005379883396"
+      ],
+      "interior_diagonal": [
+        "1.006962839814",
+        "1.006962839814"
+      ]
+    },
+    "exact_minimum_over_L": [
+      "0.7482592900465",
+      "0.7482592900465"
+    ],
+    "optimal_component_entropy_over_L": [
+      "0.2619079088",
+      "0.2619079088"
+    ],
+    "optimal_crossover_probability": [
+      "0.07205776347",
+      "0.07205776347"
+    ],
+    "optimal_non_erased_probability": [
+      "0.6774222431",
+      "0.6774222431"
+    ],
+    "bias_b": [
+      "0.697852331393972",
+      "0.697852331393972"
+    ]
+  },
+  "environment": {
+    "python": "3.12.11",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0"
+  }
+}

@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: MIT
+name: Replay
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+jobs:
+  replay:
+    name: Manifest; both scripts under python -O; output comparison (environment field excluded); negative control
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check MANIFEST.sha256
+        run: sha256sum -c MANIFEST.sha256
+      - name: Install pinned packages
+        run: python3 -m pip install -r requirements.txt
+      - name: Run both scripts in a fresh copy and compare with the shipped outputs
+        run: |
+          D="$RUNNER_TEMP/pkg"; mkdir -p "$D/results"; cp -R code "$D/"; cd "$D"
+          python3 -I -c 'import sys; print(sys.version)'
+          set -e
+          python3 -I -B -O code/verify.py --output results/verification.json > verify.out
+          python3 -I -B -O code/numerics.py --output results/numerics.json > numerics.out
+          # Comparison policy (ENVIRONMENT.txt): the "environment" field (interpreter and package versions) is
+          # never compared, because the shipped outputs record macOS Python 3.12.11 and the runner differs.
+          # verification.json is exact and interval arithmetic: every other value must match exactly.
+          # numerics.json is floating point: floats must agree to 1e-9 (declared tolerance), all else exactly.
+          python3 -I -B -O "$GITHUB_WORKSPACE/ci/compare_results.py" results/verification.json "$GITHUB_WORKSPACE/results/verification.json" exact
+          python3 -I -B -O "$GITHUB_WORKSPACE/ci/compare_results.py" results/numerics.json "$GITHUB_WORKSPACE/results/numerics.json" tolerant
+      - name: Negative control (one certified enclosure shifted by 1e-12 must fail under python -O)
+        run: |
+          N="$RUNNER_TEMP/neg"; mkdir -p "$N"; cp -R code "$N/"; cd "$N"
+          sed -i "s/'lower_witness': ('0.748294215378', '0.748294215379'/'lower_witness': ('0.748294215379', '0.748294215380'/" code/verify.py
+          if cmp -s code/verify.py "$GITHUB_WORKSPACE/code/verify.py"; then echo "corruption not applied"; exit 1; fi
+          if python3 -I -B -O code/verify.py --output neg.json > out.txt 2>&1; then echo "corrupted enclosure not detected"; exit 1; fi
+          grep "FAIL: enclosure lower_witness" out.txt; echo "negative control detected"
+      - name: Working tree unchanged
+        run: test -z "$(git status --porcelain)"

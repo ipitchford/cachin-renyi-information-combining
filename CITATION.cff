@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "Extremal channels for binary information combining under Cachin's Rényi entropy"
+abstract: "Unrefereed research candidate. Two independent bits are observed through noisy channels; how uncertain can their parity be, given how uncertain each channel leaves its own bit? For Cachin's conditional Rényi entropy of order alpha strictly between (sqrt(13)-1)/2 (about 1.3028) and 2, every number of inputs and all prescribed input entropies, a minimum is attained by mixing a binary symmetric channel with complete erasure and a maximum by mixing a binary symmetric channel with perfect revelation; the minimum reduces to comparing finitely many candidates, at most five for two inputs. A phase diagram over all orders follows: the symmetric channel minimises exactly up to (sqrt(13)-1)/2, the erasure channel maximises exactly up to 2 log 2 (about 1.3863), and the roles reverse exactly from order 2. At order 3/2 with half a bit on each input the exact minimum is 0.74826 bits, below both pure channels. Classical side information and binary inputs only."
+authors:
+  - name: "Anonymous"
+version: "0.1.0-candidate"
+date-released: "2026-12-01"
+doi: "10.5281/zenodo.24728473"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24728473"
+    description: "This version"
+  - type: doi
+    value: "10.5281/zenodo.24728472"
+    description: "All versions (concept DOI)"
+repository-code: "https://github.com/ipitchford/cachin-renyi-information-combining"
+url: "https://evidencepress.org/releases/cachin-renyi-information-combining/"
+license: CC0-1.0
+keywords:
+  - Rényi entropy
+  - information combining
+  - Mrs Gerber's lemma
+  - conditional Rényi entropy
+  - extremal channels
+preferred-citation:
+  type: article
+  title: "Extremal channels for binary information combining under Cachin's Rényi entropy"
+  authors:
+    - name: "Anonymous"
+  year: 2026
+  doi: "10.5281/zenodo.24728473"
+  publisher:
+    name: "Zenodo"
+  notes: "Version 0.1.0-candidate; unrefereed"

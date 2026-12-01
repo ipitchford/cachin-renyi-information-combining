@@ -1,0 +1,287 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 1 December 2026 for 0.1.0-candidate from the dated searches of the internal AI-assisted review and source retrieval (25 November 2026), refs.bib, PRIOR_ART.md, REVIEW_SUMMARY.md and the paper (Sections 1, 2 and 10). It records scrutiny performed, not historical priority.",
+ "contributionMap": [
+  {
+   "claim": "For alpha_c < alpha < 2, two inputs: minimum attained by BSC/erasure mixtures and maximum by BSC/revelation mixtures, with explicit optimisation formulas",
+   "unit": "statement",
+   "paperLocation": "Theorem 2.1",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "Semantic Scholar forward citations of Hirche, Renyi bounds on information combining (ISIT 2020; arXiv 2004.14408); an arXiv search; the Evidence Press corpus",
+     "query": "works citing Hirche 2020; \"information combining\" AND Renyi; Cachin AND \"conditional Renyi entropy\"; \"Mrs Gerber\" AND Renyi; Renyi AND \"binary erasure channel\" AND \"binary symmetric channel\" AND extremal"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Hirche 2020 (arXiv v1), Hirche-Guan-Tomamichel 2023, Hirche 2025 (arXiv 2508.19951v1), Kripner et al. (Hexagon 2611.00051v1, Section 8 and introduction in detail), the trureturing research dossier, Song et al. (arXiv 1703.02858v2), Kim-Sanders (arXiv 0911.5180)",
+     "query": "exact statement and scope of each cited result; which facts are credited to whom; whether any cited or citing work treats Cachin entropy between (sqrt13-1)/2 and 2"
+    }
+   ],
+   "closestPriorWork": "Hirche 2020 (problem, numerical bending for 1.387 < alpha < 1.95, open direction in Section VI); trureturing dossier (convex/concave regimes)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "no treatment of the mixed range found in the searches"
+  },
+  {
+   "claim": "Same extremal shapes for any number m >= 2 of inputs",
+   "unit": "statement",
+   "paperLocation": "Theorem 2.2",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "Semantic Scholar forward citations of Hirche, Renyi bounds on information combining (ISIT 2020; arXiv 2004.14408); an arXiv search; the Evidence Press corpus",
+     "query": "works citing Hirche 2020; \"information combining\" AND Renyi; Cachin AND \"conditional Renyi entropy\"; \"Mrs Gerber\" AND Renyi; Renyi AND \"binary erasure channel\" AND \"binary symmetric channel\" AND extremal"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Hirche 2020 (arXiv v1), Hirche-Guan-Tomamichel 2023, Hirche 2025 (arXiv 2508.19951v1), Kripner et al. (Hexagon 2611.00051v1, Section 8 and introduction in detail), the trureturing research dossier, Song et al. (arXiv 1703.02858v2), Kim-Sanders (arXiv 0911.5180)",
+     "query": "exact statement and scope of each cited result; which facts are credited to whom; whether any cited or citing work treats Cachin entropy between (sqrt13-1)/2 and 2"
+    }
+   ],
+   "closestPriorWork": "none found",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "extends Theorem 2.1"
+  },
+  {
+   "claim": "Finite candidate rule for the minimum; at most five values for two inputs",
+   "unit": "statement",
+   "paperLocation": "Theorem 2.3, Section 7",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "Semantic Scholar forward citations of Hirche, Renyi bounds on information combining (ISIT 2020; arXiv 2004.14408); an arXiv search; the Evidence Press corpus",
+     "query": "works citing Hirche 2020; \"information combining\" AND Renyi; Cachin AND \"conditional Renyi entropy\"; \"Mrs Gerber\" AND Renyi; Renyi AND \"binary erasure channel\" AND \"binary symmetric channel\" AND extremal"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Hirche 2020 (arXiv v1), Hirche-Guan-Tomamichel 2023, Hirche 2025 (arXiv 2508.19951v1), Kripner et al. (Hexagon 2611.00051v1, Section 8 and introduction in detail), the trureturing research dossier, Song et al. (arXiv 1703.02858v2), Kim-Sanders (arXiv 0911.5180)",
+     "query": "exact statement and scope of each cited result; which facts are credited to whom; whether any cited or citing work treats Cachin entropy between (sqrt13-1)/2 and 2"
+    }
+   ],
+   "closestPriorWork": "Kripner et al. Theorem 8.1 (two-input edge analysis for resampling noise)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "edge candidates credited to Kripner et al. (Remark 7.1); faces with two or more free coordinates and use in the joint problem are new within the searches"
+  },
+  {
+   "claim": "Phase diagram over all alpha > 0: single inflection on (alpha_c, 2); BSC minimises iff alpha <= alpha_c; BEC maximises iff alpha <= 2 log 2; roles reverse iff alpha >= 2",
+   "unit": "statement",
+   "paperLocation": "Theorem 2.4, Table 1, Corollary 2.5, Lemma 8.1",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "Semantic Scholar forward citations of Hirche, Renyi bounds on information combining (ISIT 2020; arXiv 2004.14408); an arXiv search; the Evidence Press corpus",
+     "query": "works citing Hirche 2020; \"information combining\" AND Renyi; Cachin AND \"conditional Renyi entropy\"; \"Mrs Gerber\" AND Renyi; Renyi AND \"binary erasure channel\" AND \"binary symmetric channel\" AND extremal"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Hirche 2020 (arXiv v1), Hirche-Guan-Tomamichel 2023, Hirche 2025 (arXiv 2508.19951v1), Kripner et al. (Hexagon 2611.00051v1, Section 8 and introduction in detail), the trureturing research dossier, Song et al. (arXiv 1703.02858v2), Kim-Sanders (arXiv 0911.5180)",
+     "query": "exact statement and scope of each cited result; which facts are credited to whom; whether any cited or citing work treats Cachin entropy between (sqrt13-1)/2 and 2"
+    }
+   ],
+   "closestPriorWork": "trureturing dossier (concavity for alpha >= 2, formally verified; paper proof of alpha_c; local failure of convexity above alpha_c); Song et al. (alpha_c as an endpoint); Hirche 2020 Remark IV.17 (numerical 1.3863)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "new parts listed after Corollary 2.5 in the paper; known parts credited"
+  },
+  {
+   "claim": "Certified example at alpha = 3/2, x = y = L/2: exact minimum 0.7482592900465... bits, below both pure channels; a revelation mixture exceeds both",
+   "unit": "statement",
+   "paperLocation": "Section 9",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "Semantic Scholar forward citations of Hirche, Renyi bounds on information combining (ISIT 2020; arXiv 2004.14408); an arXiv search; the Evidence Press corpus",
+     "query": "works citing Hirche 2020; \"information combining\" AND Renyi; Cachin AND \"conditional Renyi entropy\"; \"Mrs Gerber\" AND Renyi; Renyi AND \"binary erasure channel\" AND \"binary symmetric channel\" AND extremal"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Hirche 2020 (arXiv v1), Hirche-Guan-Tomamichel 2023, Hirche 2025 (arXiv 2508.19951v1), Kripner et al. (Hexagon 2611.00051v1, Section 8 and introduction in detail), the trureturing research dossier, Song et al. (arXiv 1703.02858v2), Kim-Sanders (arXiv 0911.5180)",
+     "query": "exact statement and scope of each cited result; which facts are credited to whom; whether any cited or citing work treats Cachin entropy between (sqrt13-1)/2 and 2"
+    }
+   ],
+   "closestPriorWork": "none found",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "interval-certified by verify.py"
+  },
+  {
+   "claim": "Method: concavity of the quotient D(z)/D(cz) of an auxiliary concave function, which preserves a single convex-to-concave inflection under averaging over an arbitrary second channel; then a two-point argument for moment-constrained extremal problems",
+   "unit": "method",
+   "paperLocation": "Lemma 4.1, Theorem 5.1, Lemma 6.1",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "Semantic Scholar forward citations of Hirche, Renyi bounds on information combining (ISIT 2020; arXiv 2004.14408); an arXiv search; the Evidence Press corpus",
+     "query": "works citing Hirche 2020; \"information combining\" AND Renyi; Cachin AND \"conditional Renyi entropy\"; \"Mrs Gerber\" AND Renyi; Renyi AND \"binary erasure channel\" AND \"binary symmetric channel\" AND extremal"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Hirche 2020 (arXiv v1), Hirche-Guan-Tomamichel 2023, Hirche 2025 (arXiv 2508.19951v1), Kripner et al. (Hexagon 2611.00051v1, Section 8 and introduction in detail), the trureturing research dossier, Song et al. (arXiv 1703.02858v2), Kim-Sanders (arXiv 0911.5180)",
+     "query": "exact statement and scope of each cited result; which facts are credited to whom; whether any cited or citing work treats Cachin entropy between (sqrt13-1)/2 and 2"
+    }
+   ],
+   "closestPriorWork": "Kripner et al. Section 8 (Riccati third-derivative sign, one-valley elasticity, used as inputs); classical two-point principle for moment problems",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the quotient lemma and the averaging theorem are new within the searches; the inputs and the two-point principle are credited"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "Hirche, C., Renyi bounds on information combining, ISIT 2020, pp. 2297-2302; arXiv 2004.14408v1",
+   "usedFor": "problem; Cachin definition (Eq. 13); Lemma IV.16, Remark IV.17, Conjecture IV.18, Section VI; Eqs. (79)-(82)",
+   "readWhat": "whole arXiv v1",
+   "evidenceLocator": "https://doi.org/10.1109/ISIT44484.2020.9174256",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Hirche, C., Guan, X. and Tomamichel, M., Chain rules for Renyi information combining, ISIT 2023, pp. 204-209; arXiv 2305.02589",
+   "usedFor": "scope contrast (other conditional entropies)",
+   "readWhat": "whole arXiv version",
+   "evidenceLocator": "https://doi.org/10.1109/ISIT54713.2023.10206941",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Hirche, C., Renyi partial orders for BISO channels, arXiv 2508.19951v1 (2025)",
+   "usedFor": "scope contrast (pure-channel extremality at fixed Sibson/Arimoto capacity)",
+   "readWhat": "whole arXiv v1",
+   "evidenceLocator": "https://arxiv.org/abs/2508.19951v1",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Kripner, M., Rozhon, V., Samal, R., Sindelar, M. and Zamecnik, A., Least-atom extremizers for resampling noise, Hexagon preprint 2611.00051v1 (2026)",
+   "usedFor": "Riccati facts, one-valley elasticity, Theorem 8.1",
+   "readWhat": "introduction and Section 8 in detail",
+   "evidenceLocator": "https://hexagonmath.org/pdf/2611.00051v1",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "trureturing project, Cachin Renyi information combining convexity and concavity, research dossier (accessed 25 November 2026)",
+   "usedFor": "concavity for alpha >= 2; convexity below 5/4; paper proof of alpha_c; local expansion above alpha_c",
+   "readWhat": "whole dossier, including its scope assessment",
+   "evidenceLocator": "https://www.trureturing.org/research/hirche-2020-cachin-renyi-information-combining-convexity/",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Song, W. et al., Polygamy relation for the Renyi-alpha entanglement of assistance in multi-qubit systems, arXiv 1703.02858v2; Quantum Inf. Process. 18:26 (2019)",
+   "usedFor": "earlier appearance of alpha_c (Lemma 2 range)",
+   "readWhat": "whole arXiv v2",
+   "evidenceLocator": "https://doi.org/10.1007/s11128-018-2143-z",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Kim, J. S. and Sanders, B. C., Monogamy of multi-qubit entanglement using Renyi entropy, J. Phys. A 43 (2010) 445305; arXiv 0911.5180",
+   "usedFor": "same function in the Renyi-entanglement line",
+   "readWhat": "whole arXiv version",
+   "evidenceLocator": "https://doi.org/10.1088/1751-8113/43/44/445305",
+   "date": "2026-11-25"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "Upper optimisers not classified",
+   "closingQuestion": "Are the upper optimisers symmetric when x = y?",
+   "triedOrSearched": "numerically symmetric at tested points (numerics.py)",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "open question 1 in Section 10",
+   "whyNotClosedNow": "open question 1 in Section 10"
+  },
+  {
+   "limitation": "Transition curves between pure and mixed optimisers not described",
+   "closingQuestion": "Where in (alpha, x, y) do the optimisers change type?",
+   "triedOrSearched": "point checks only (numerics.py phase checks)",
+   "estimatedCost": "days",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "open question 2 in Section 10; optional review item S7 not done",
+   "whyNotClosedNow": "open question 2 in Section 10; optional review item S7 not done"
+  },
+  {
+   "limitation": "Cachin entropy only",
+   "closingQuestion": "Does a quotient-concavity argument apply to the Arimoto kernel in its mixed range?",
+   "triedOrSearched": "not attempted",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "open question 3 in Section 10",
+   "whyNotClosedNow": "open question 3 in Section 10"
+  },
+  {
+   "limitation": "Classical side information only",
+   "closingQuestion": "Do the results extend to quantum side information?",
+   "triedOrSearched": "not attempted",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "open question 4 in Section 10",
+   "whyNotClosedNow": "open question 4 in Section 10"
+  },
+  {
+   "limitation": "Extremal values are optimisations, not closed formulas",
+   "closingQuestion": "Is there a closed form?",
+   "triedOrSearched": "the candidate rule reduces the minimum to finitely many scalar roots",
+   "estimatedCost": "unknown",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "stated as scope in Section 10",
+   "whyNotClosedNow": "stated as scope in Section 10"
+  },
+  {
+   "limitation": "Wyner-Ziv cited as context only",
+   "closingQuestion": "Does any step depend on the 1973 paper?",
+   "triedOrSearched": "statement used is restated in Hirche 2020 Section II; no technical step depends on it",
+   "estimatedCost": "none",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Scripts must fail under python -O",
+   "closingQuestion": "Do the checks survive optimisation?",
+   "triedOrSearched": "explicit check() with exit 1; an enclosure shifted by 1e-12 exits 1 under -O",
+   "estimatedCost": "hours",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Cross-platform comparison of floating-point outputs",
+   "closingQuestion": "Can CI on Linux confirm numerics.json?",
+   "triedOrSearched": "declared tolerance 1e-9 for floats, environment field excluded, everything else exact (ci/compare_results.py)",
+   "estimatedCost": "hours",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Literature search of limited scope",
+   "closingQuestion": "Would a wider search change attribution?",
+   "triedOrSearched": "Semantic Scholar citation search, arXiv search; all cited works read",
+   "estimatedCost": "library time",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "priority claimed only within the searches",
+   "whyNotClosedNow": "priority claimed only within the searches"
+  }
+ ],
+ "extensionScout": {
+  "by": "the internal review and the lead",
+  "date": "2026-11-25",
+  "proposals": [
+   "state the phase diagram over all orders",
+   "identify Hirche numerical 1.3863 exactly",
+   "certify the exact two-input minimum at order 3/2",
+   "reprove convexity up to alpha_c from the quotient lemma",
+   "map optimal candidates over (alpha, x/L)"
+  ],
+  "actions": [
+   "done: Theorem 2.4, Table 1",
+   "done: 2 log 2, Corollary 2.5 and Lemma 8.1",
+   "done: Section 9 with verify.py",
+   "done: Theorem 5.1(b)",
+   "not done: open question 2"
+  ]
+ }
+}

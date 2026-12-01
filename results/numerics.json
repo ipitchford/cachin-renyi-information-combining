@@ -1,0 +1,109 @@
+{
+  "tolerance": 1e-09,
+  "alpha_c": 1.3027756377319946,
+  "two_log_2": 1.3862943611198906,
+  "inflection_of_G_at_y_half_log2": [
+    {
+      "alpha": "1.35",
+      "one_minus_z_star": "0.7961",
+      "x_star_over_log2": "0.8023"
+    },
+    {
+      "alpha": "1.4",
+      "one_minus_z_star": "0.6317",
+      "x_star_over_log2": "0.6347"
+    },
+    {
+      "alpha": "1.5",
+      "one_minus_z_star": "0.397",
+      "x_star_over_log2": "0.3868"
+    },
+    {
+      "alpha": "1.7",
+      "one_minus_z_star": "0.1163",
+      "x_star_over_log2": "0.1011"
+    },
+    {
+      "alpha": "1.9",
+      "one_minus_z_star": "0.001631",
+      "x_star_over_log2": "0.001242"
+    },
+    {
+      "alpha": "1.95",
+      "one_minus_z_star": "3.996e-6",
+      "x_star_over_log2": "2.958e-6"
+    },
+    {
+      "alpha": "1.98",
+      "one_minus_z_star": "5.597e-14",
+      "x_star_over_log2": "4.079e-14"
+    }
+  ],
+  "quotient_concavity_max_second_difference": -7.633352514524461e-07,
+  "random_mixtures": {
+    "trials": 60,
+    "violations": 0
+  },
+  "candidate_rule_vs_grid_worst_excess": 0.0,
+  "phase_diagram_x_eq_y_half_log2": {
+    "1.2": {
+      "min_over_L": 0.7309623675511885,
+      "max_over_L": 0.7500000000000003,
+      "BSC_over_L": 0.7309623675511885,
+      "BEC_over_L": 0.75
+    },
+    "1.35": {
+      "min_over_L": 0.7415129503123368,
+      "max_over_L": 0.7500000000000003,
+      "BSC_over_L": 0.7415129503123364,
+      "BEC_over_L": 0.75
+    },
+    "1.6": {
+      "min_over_L": 0.7495392518088646,
+      "max_over_L": 0.7555534484920976,
+      "BSC_over_L": 0.7555534484920968,
+      "BEC_over_L": 0.75
+    },
+    "1.9": {
+      "min_over_L": 0.7499999971394927,
+      "max_over_L": 0.7681396192897642,
+      "BSC_over_L": 0.7681396192897642,
+      "BEC_over_L": 0.75
+    },
+    "2.5": {
+      "min_over_L": 0.75,
+      "max_over_L": 0.7844372985998205,
+      "BSC_over_L": 0.7844372985998205,
+      "BEC_over_L": 0.75
+    },
+    "3.0": {
+      "min_over_L": 0.75,
+      "max_over_L": 0.7924812503605778,
+      "BSC_over_L": 0.7924812503605778,
+      "BEC_over_L": 0.75
+    },
+    "1.35_x_eq_y_0.9log2": {
+      "min_over_L": 0.9896302492362625,
+      "min_pure_over_L": 0.9896791603248972
+    },
+    "1.6_x_eq_y_0.1log2": {
+      "max_over_L": 0.19023892378259327,
+      "max_pure_over_L": 0.19
+    }
+  },
+  "numerical_maximum_alpha_3_2": {
+    "value_over_L": 0.75119312,
+    "optimiser_over_L": [
+      0.625119,
+      0.625119
+    ],
+    "certified": false
+  },
+  "environment": {
+    "python": "3.12.11",
+    "numpy": "2.3.5",
+    "mpmath": "1.3.0"
+  },
+  "status": "PASS",
+  "failures": []
+}

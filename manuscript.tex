@@ -1,0 +1,563 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\ac}{\alpha_{\mathrm c}}
+\newcommand{\hc}{H^{\mathrm C}_\alpha}
+\newcommand{\lo}{\mathcal L_\alpha}
+\newcommand{\up}{\mathcal U_\alpha}
+\newcommand{\Sbsc}{S_\alpha}
+\newcommand{\Bbec}{B}
+\DeclareMathOperator{\artanh}{artanh}
+\title{Extremal channels for binary information combining\\ under Cachin's R\'enyi entropy}
+\author{Anonymous}
+\date{November 2026\\ DOI \href{https://doi.org/10.5281/zenodo.24728473}{10.5281/zenodo.24728473}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When two independent bits are observed through noisy channels, how uncertain is their sum modulo two? For Shannon entropy the answer is classical: with the input uncertainties fixed, the binary symmetric channel gives the least output uncertainty and the binary erasure channel the most. Hirche asked what happens for R\'enyi entropies. For Cachin's conditional R\'enyi entropy of order $\alpha$ (the average of the posterior R\'enyi entropies), the classical answer survives for $\alpha\le\ac=(\sqrt{13}-1)/2$, with the two channels exchanging roles for $\alpha\ge2$. In between, the relevant combining function is neither convex nor concave, and neither Jensen argument applies. We solve this intermediate range. For every $\ac<\alpha<2$, every number of inputs and all prescribed input entropies, a minimum is attained by mixing a binary symmetric channel with complete erasure, and a maximum by mixing a binary symmetric channel with perfect revelation. This gives exact low-dimensional formulas; the minimum reduces further to comparing finitely many candidates, at most five for two inputs. The key step is a concavity lemma for ratios $D(z)/D(cz)$ of an auxiliary concave function $D$ attached to the R\'enyi entropy, which shows that the single change of curvature of the combining function survives averaging over an arbitrary second channel. As consequences we obtain the complete curvature classification of Hirche's combining function and a phase diagram over all orders $\alpha>0$: the symmetric channel is the minimiser exactly for $\alpha\le\ac$, the erasure channel is the maximiser exactly for $\alpha\le2\log2$ (identifying the numerical threshold $1.3863$ observed by Hirche), and the roles reverse exactly for $\alpha\ge2$. At order $3/2$ an interval-certified computation gives the exact two-input minimum and shows that both pure channels are beaten.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+This section explains the problem in plain terms, summarises what was known, states what is new and gives a roadmap.
+
+\paragraph{The problem.} Two independent bits $X_1,X_2$ are sent through two channels, and a receiver sees the outputs $Y_1,Y_2$. How much uncertainty remains about the parity $X_1\oplus X_2$ (the sum modulo two) once both outputs are seen? If we only know how much uncertainty each channel leaves about its own input, the parity's uncertainty is not determined; it ranges between a smallest and a largest value. An \emph{information-combining bound} identifies this range and the channels that attain its ends.
+
+\paragraph{Why it matters.} Parity checks are the basic operation of belief propagation and polar codes, and the two extreme channels govern how uncertainty evolves through such decoders. For Shannon entropy the answer is Mrs Gerber's lemma of Wyner and Ziv \cite{WynerZiv} together with its upper counterpart: the binary symmetric channel (BSC), which flips its input with a fixed probability, gives the least output uncertainty, and the binary erasure channel (BEC), which either reveals its input or erases it, gives the most. R\'enyi entropies of order $\alpha$ weight unlikely outcomes differently and are used in cryptography, guessing and polarisation analyses; Hirche \cite{Hirche} began the study of information combining for them.
+
+\paragraph{What was known.} There are several inequivalent conditional R\'enyi entropies. Hirche treated four of them \cite{Hirche}. For Cachin's definition, as stated in \cite{Hirche}, the conditional entropy is the average of the R\'enyi entropies of the posterior distributions, and the whole problem is governed by one function of two variables, $h_\alpha(h_\alpha^{-1}(x)\star h_\alpha^{-1}(y))$ (defined in Section~\ref{sec:setting}). If this function is convex in each variable, Jensen's inequality makes the BSC a minimiser and the BEC a maximiser; if it is concave, the roles exchange. Hirche showed numerically that it is neither convex nor concave for $1.387<\alpha<1.95$ \cite[Lemma IV.16]{Hirche} and conjectured convexity for small orders and concavity for $\alpha\ge2$ \cite[Conjecture IV.18]{Hirche}. A public research dossier of the trureturing project \cite{Dossier} proves concavity for every $\alpha\ge2$ and convexity below $5/4$ in a proof assistant, and gives a paper proof that the exact convexity threshold is
+\begin{equation}\label{eq:alpha-c}
+ \ac=\frac{\sqrt{13}-1}{2}\approx1.3028,
+\end{equation}
+using a Riccati equation. The same order appears earlier as an endpoint in a R\'enyi-entanglement inequality of Song et al.\ \cite{Song}. Kripner et al.\ \cite[Section~8]{Kripner}, studying resampling noise, prove a third-derivative sign for the same Riccati function and a one-valley property of an associated elasticity; we use both facts. What remained open is the range $\ac<\alpha<2$, where neither Jensen argument applies. Hirche's concluding section asks for bounds valid where the convexity or concavity fails \cite[Section~VI]{Hirche}.
+
+\paragraph{What is new.} For $\ac<\alpha<2$ we determine the extremal channels.
+\begin{enumerate}[label=(\roman*)]
+ \item \emph{Extremal channel shapes} (Theorems~\ref{thm:main} and~\ref{thm:m}). For any number of independent inputs and any prescribed input entropies, a minimum of the parity's entropy is attained when every channel is a random mixture of one BSC and complete erasure, and a maximum when every channel is a random mixture of one BSC and perfect revelation. The extremal values are given by explicit optimisations over one parameter per input.
+ \item \emph{Finite evaluation of the minimum} (Theorem~\ref{thm:candidates}). The minimum is found by comparing finitely many candidates, each a vertex of a box or the unique root of a scalar equation; for two inputs at most five values need comparison.
+ \item \emph{Complete phase diagram} (Theorem~\ref{thm:phase}). The combining function changes curvature exactly once for every $\ac<\alpha<2$, so it is separately convex exactly when $\alpha\le\ac$ and separately concave exactly when $\alpha\ge2$. Over all orders $\alpha>0$: the BSC is the minimiser for all inputs exactly when $\alpha\le\ac$; the BEC is the maximiser exactly when $\alpha\le2\log2\approx1.3863$; and the BEC is the minimiser and the BSC the maximiser exactly when $\alpha\ge2$. The constant $2\log2$ is the exact value behind Hirche's numerical bound $1.3863$ \cite[Remark IV.17]{Hirche}.
+ \item \emph{A worked example} (Section~\ref{sec:example}). At $\alpha=3/2$ with both input entropies equal to half a bit, an interval-certified computation gives the exact minimum, $0.7482592900\ldots$ bits, below both the BEC value $0.75$ and the BSC value $0.7504\ldots$; an explicit channel mixture also exceeds both on the upper side.
+\end{enumerate}
+The analytic engine is a concavity lemma for quotients $D(z)/D(cz)$ (Lemma~\ref{lem:quotient}). It implies that the one change from convexity to concavity of the combining function is preserved when the function is averaged over an arbitrary second channel (Theorem~\ref{thm:mixture}); a scalar curvature statement alone does not give this. A classical two-point argument for moment-constrained extremal problems then yields the channel shapes.
+
+\paragraph{Roadmap.} Section~\ref{sec:setting} fixes notation and states all results. Section~\ref{sec:bias} collects the known Riccati facts. Section~\ref{sec:quotient} proves the quotient lemma, and Section~\ref{sec:mixture} deduces that one inflection survives averaging. Section~\ref{sec:envelopes} proves the channel-shape theorems, Section~\ref{sec:candidates} the finite candidate rule, and Section~\ref{sec:phase} the phase diagram. Section~\ref{sec:example} treats the example at order $3/2$, and Section~\ref{sec:discussion} discusses scope, the direction of two inequalities in \cite{Hirche} and open questions.
+
+\section{Setting and statement of results}\label{sec:setting}
+This section defines the quantities involved and states the main theorems; proofs follow in later sections.
+
+\subsection{Definitions}
+All logarithms are natural and $L=\log2$ denotes the largest entropy of a bit. For $\alpha>0$, $\alpha\ne1$, and $0\le p\le1$ the binary R\'enyi entropy is
+\begin{equation}
+ h_\alpha(p)=\frac{\log\bigl(p^\alpha+(1-p)^\alpha\bigr)}{1-\alpha},
+\end{equation}
+with the Shannon entropy $h_1(p)=-p\log p-(1-p)\log(1-p)$ at $\alpha=1$. It is symmetric about $1/2$ and strictly increasing on $[0,1/2]$; $h_\alpha^{-1}$ denotes the inverse on that branch. The binary convolution is $p\star q=p+q-2pq$, the crossover probability of two BSCs in series, and the \emph{combining function} is
+\begin{equation}\label{eq:G}
+ G_\alpha(u,v)=h_\alpha\bigl(h_\alpha^{-1}(u)\star h_\alpha^{-1}(v)\bigr),\qquad 0\le u,v\le L.
+\end{equation}
+It satisfies
+\begin{equation}\label{eq:G-endpoints}
+ G_\alpha(0,v)=v,\qquad G_\alpha(L,v)=L .
+\end{equation}
+
+Let $X$ be a bit and $Y$ a finite (classical) observation. Cachin's conditional R\'enyi entropy \cite[Eq.~(13)]{Hirche} is the average posterior entropy,
+\begin{equation}\label{eq:Cachin}
+ \hc(X\mid Y)=\Ex\,h_\alpha\bigl(\Pp(X=1\mid Y)\bigr).
+\end{equation}
+The random variable $U=h_\alpha(\Pp(X=1\mid Y))\in[0,L]$ is the \emph{posterior entropy profile}; its mean is $\hc(X\mid Y)$. For independent pairs $(X_1,Y_1)$, $(X_2,Y_2)$ with profiles $U,V$, conditioning on $(Y_1,Y_2)$ convolves the two posteriors, so
+\begin{equation}\label{eq:profile-reduction}
+ \hc(X_1\oplus X_2\mid Y_1,Y_2)=\Ex\,G_\alpha(U,V),
+\end{equation}
+with $U$ and $V$ independent. (Replacing a posterior probability by its complement changes neither its entropy nor the entropy of the convolution, so using the branch $[0,1/2]$ loses nothing.)
+
+Every finitely supported law on $[0,L]$ is the profile of some pair. For a finite law with values $u_j$ and weights $w_j$, let the observation take value $j$ with probability $w_j$ and let $X$ given $j$ be Bernoulli with parameter $h_\alpha^{-1}(u_j)$. Splitting each $j$ into two equally likely states with complementary posteriors $p_j$ and $1-p_j$ makes $X$ uniform without changing the profile. In channel language a profile supported on $\{a,L\}$ is a BSC with output entropy $a$ that is erased with some probability, and a profile on $\{0,a\}$ is a BSC that is replaced by a noiseless observation with some probability. The pure BSC has a one-point profile and the pure BEC a profile on $\{0,L\}$.
+
+For prescribed input entropies $x,y\in[0,L]$ write
+\begin{equation}\label{eq:pure-values}
+ \Sbsc(x,y)=G_\alpha(x,y),\qquad \Bbec(x,y)=x+y-\frac{xy}{L},
+\end{equation}
+for the output entropies of two BSCs and of two BECs. Let $\lo(x,y)$ and $\up(x,y)$ be the minimum and maximum of \eqref{eq:profile-reduction} over all independent pairs with $\hc(X_1\mid Y_1)=x$ and $\hc(X_2\mid Y_2)=y$. (They exist, see Section~\ref{sec:envelopes}.) Since both pure families are feasible, $\lo\le\min(\Sbsc,\Bbec)$ and $\up\ge\max(\Sbsc,\Bbec)$.
+
+\paragraph{Bias coordinates.} A BSC with crossover probability $p\le1/2$ has \emph{bias} $t=1-2p\in[0,1]$, and binary convolution multiplies biases: $1-2(p\star q)=(1-2p)(1-2q)$. Put
+\begin{equation}\label{eq:psi}
+ \psi_\alpha(t)=h_\alpha\bigl((1-t)/2\bigr),\qquad 0\le t\le1,
+\end{equation}
+which decreases continuously from $L$ to $0$, and let $t_\alpha=\psi_\alpha^{-1}$, a decreasing map from $[0,L]$ onto $[0,1]$. Then
+\begin{equation}\label{eq:G-bias}
+ G_\alpha(u,v)=\psi_\alpha\bigl(t_\alpha(u)\,t_\alpha(v)\bigr).
+\end{equation}
+The entropy deficit and its elasticity are
+\begin{equation}\label{eq:A-E}
+ A(t)=L-\psi_\alpha(t),\qquad E(t)=\frac{tA'(t)}{A(t)}\quad(0<t\le1).
+\end{equation}
+
+\subsection{Results}
+The first theorem gives the extremal channel shapes and the resulting formulas for two inputs.
+
+\begin{theorem}[Two inputs]\label{thm:main}
+Let $\ac<\alpha<2$ and $0<x,y<L$. Then
+\begin{align}
+ \lo(x,y)&=L-(L-x)(L-y)
+ \max_{\substack{0\le a\le x\\0\le b\le y}}
+ \frac{L-G_\alpha(a,b)}{(L-a)(L-b)},\label{eq:lower}\\
+ \up(x,y)&=x+y-xy
+ \min_{\substack{x\le a\le L\\y\le b\le L}}
+ \frac{a+b-G_\alpha(a,b)}{ab}.\label{eq:upper}
+\end{align}
+A minimiser can be chosen with profiles supported on $\{a,L\}$ and $\{b,L\}$, and a maximiser with profiles supported on $\{0,a\}$ and $\{0,b\}$, where $(a,b)$ is an optimiser in \eqref{eq:lower} or \eqref{eq:upper}. Finite observations and uniform input bits suffice. At the boundary, $\lo(0,y)=\up(0,y)=y$ and $\lo(L,y)=\up(L,y)=L$, and symmetrically in the second coordinate.
+\end{theorem}
+
+The optimisations in \eqref{eq:lower}--\eqref{eq:upper} are over compact rectangles with positive denominators. The theorem asserts that optimisers \emph{can be chosen} with the stated supports; it does not classify all optimisers.
+
+For $m$ inputs set, for $S\subseteq[m]=\{1,\ldots,m\}$,
+\[
+ G_{\alpha,S}(\mathbf a)=\psi_\alpha\Bigl(\prod_{i\in S}t_\alpha(a_i)\Bigr),\qquad G_{\alpha,m}=G_{\alpha,[m]},
+\]
+with the empty product equal to one, so $G_{\alpha,\varnothing}=0$. Then $G_{\alpha,m}(a_1,\ldots,a_m)$ is the entropy of the parity of $m$ independent bits passed through BSCs with output entropies $a_i$.
+
+\begin{theorem}[Any number of inputs]\label{thm:m}
+Let $\ac<\alpha<2$, $m\ge2$, and $0<x_i<L$. Among independent pairs with $\hc(X_i\mid Y_i)=x_i$, a minimum entropy of $X_1\oplus\cdots\oplus X_m$ given all observations is attained with every profile supported on some $\{a_i,L\}$, and equals
+\begin{equation}\label{eq:lower-m}
+ L-\prod_{i=1}^m(L-x_i)
+ \max_{0\le a_i\le x_i}
+ \frac{L-G_{\alpha,m}(\mathbf a)}{\prod_{i=1}^m(L-a_i)}.
+\end{equation}
+A maximum is attained with every profile supported on some $\{0,a_i\}$, and equals
+\begin{equation}\label{eq:upper-m}
+ \max_{x_i\le a_i\le L}
+ \sum_{S\subseteq[m]}
+ \Bigl(\prod_{i\in S}\frac{x_i}{a_i}\Bigr)
+ \Bigl(\prod_{i\notin S}\Bigl(1-\frac{x_i}{a_i}\Bigr)\Bigr)
+ G_{\alpha,S}(\mathbf a).
+\end{equation}
+Finite observations and uniform input bits suffice. A coordinate with $x_i=0$ can be deleted, and if some $x_i=L$ the output entropy is $L$.
+\end{theorem}
+
+The next theorem makes the minimum computable. With the entropy deficit $A$ and elasticity $E$ of \eqref{eq:A-E}, set $b_i=t_\alpha(x_i)\in(0,1)$. The maximum in \eqref{eq:lower-m} equals the maximum of
+\begin{equation}\label{eq:K-m}
+ K_m(t_1,\ldots,t_m)=\frac{A(\prod_i t_i)}{\prod_i A(t_i)}\qquad\text{over } b_i\le t_i\le1 .
+\end{equation}
+
+\begin{theorem}[Finite candidate rule]\label{thm:candidates}
+Let $\ac<\alpha<2$. The maximum of \eqref{eq:K-m} is attained at one of the following candidates. Give each coordinate one of three statuses: fixed at $b_i$, fixed at $1$, or free. If no coordinate is free, the candidate is the vertex. If $k\ge1$ coordinates are free and $P$ is the product of the fixed coordinates, then, unless $k=1$ and $P=1$, there is at most one candidate in the relative interior of that face: all free coordinates equal a common value $s$ with
+\begin{equation}\label{eq:scalar-candidate}
+ E(Ps^k)=E(s),\qquad \max_{i\ \mathrm{free}}b_i<s<1 .
+\end{equation}
+If $k=1$ and $P=1$, the objective is constant on the face, equal to $L^{1-m}$. Hence at most $3^m$ face patterns arise, each with at most one scalar root. For two inputs, at most five distinct values need comparison: the common value $1/L$ of the three vertices with a coordinate equal to one, the vertex $(b_1,b_2)$, one possible root on each of the two edges through it, and one possible point on the diagonal solving $E(s^2)=E(s)$.
+\end{theorem}
+
+The following theorem collects the consequences for the curvature of $G_\alpha$ and for the extremality of the pure channels, over all orders.
+
+\begin{theorem}[Phase diagram]\label{thm:phase}
+Let $\alpha>0$.
+\begin{enumerate}[label=(\alph*)]
+ \item \emph{Curvature.} If $\alpha\le\ac$, then $x\mapsto G_\alpha(x,y)$ is convex on $[0,L]$ for every $y$. If $\alpha\ge2$, it is concave for every $y$. If $\ac<\alpha<2$ and $0<y<L$, there is $x_*\in(0,L)$ such that it is strictly convex on $(0,x_*)$ and strictly concave on $(x_*,L)$. Consequently $G_\alpha$ is separately convex if and only if $\alpha\le\ac$, and separately concave if and only if $\alpha\ge2$.
+ \item \emph{Pure channels.} Each of the following identities holds for all $x,y\in[0,L]$ exactly in the stated range of orders:
+ \begin{itemize}
+  \item $\lo=\Sbsc$ (the BSC minimises) if and only if $\alpha\le\ac$;
+  \item $\up=\Bbec$ (the BEC maximises) if and only if $\alpha\le2\log2$;
+  \item $\lo=\Bbec$ (the BEC minimises) if and only if $\alpha\ge2$;
+  \item $\up=\Sbsc$ (the BSC maximises) if and only if $\alpha\ge2$.
+ \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Which channel is extremal for all prescribed input entropies. ``Mixture'' means that neither pure channel is extremal for all inputs; Theorems~\ref{thm:main} and~\ref{thm:m} then give the extremal mixtures.}\label{tab:phase}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Order & Minimum attained by & Maximum attained by\\
+\midrule
+$0<\alpha\le\ac\approx1.3028$ & BSC & BEC\\
+$\ac<\alpha\le2\log2\approx1.3863$ & BSC/erasure mixture & BEC\\
+$2\log2<\alpha<2$ & BSC/erasure mixture & BSC/revelation mixture\\
+$\alpha\ge2$ & BEC & BSC\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{corollary}[Erasure upper bound]\label{cor:bec}
+For $0<\alpha\le2\log2$, every $m\ge2$ and all independent pairs with $x_i=\hc(X_i\mid Y_i)$,
+\begin{equation}\label{eq:BEC-universal}
+ \hc(X_1\oplus\cdots\oplus X_m\mid Y_1,\ldots,Y_m)
+ \le L\Bigl[1-\prod_{i=1}^m\Bigl(1-\frac{x_i}{L}\Bigr)\Bigr],
+\end{equation}
+with equality for independent BECs. For $\alpha>2\log2$ the two-input bound fails for some pairs of BSCs.
+\end{corollary}
+
+The parts of Theorem~\ref{thm:phase} that are new are the single inflection for every $\ac<\alpha<2$ (Hirche's numerics covered $1.387<\alpha<1.95$), the failure of separate concavity throughout $\ac<\alpha<2$, the ``only if'' statements in the mixed range other than the failure of convexity, and the erasure statements for $\ac<\alpha\le2\log2$. Concavity for $\alpha\ge2$ is the result of \cite{Dossier}. The dossier also gives a paper proof of convexity for $\alpha\le\ac$, which we reprove from the quotient lemma, and a local expansion showing that separate convexity fails for every $\alpha>\ac$.
+
+\section{Riccati facts}\label{sec:bias}
+This section collects derivative facts about one auxiliary function, through which the bias derivative of the entropy is expressed; these facts are known and are credited below.
+
+Let $n=\alpha-1$; the range $\ac<\alpha<2$ is $n_{\mathrm c}<n<1$ with $n_{\mathrm c}=(\sqrt{13}-3)/2$. For $-1<n<1$ and $0<z<1$ define
+\begin{equation}\label{eq:C-D}
+ C_n(z)=n\sqrt z\coth\bigl(n\artanh\sqrt z\bigr),
+ \qquad D_n(z)=C_n(z)+nz,
+\end{equation}
+with the continuous values $C_n(0)=1$ and $C_0(z)=\sqrt z/\artanh\sqrt z$. Since $n\coth(n\,\cdot)$ is even in $n$, $C_n=C_{|n|}$. Both functions extend analytically through $z=0$. Writing $t=\tanh\tau$, a direct computation (see \cite[Eqs.~(27)--(28)]{Kripner}, whose function $F_{\mathrm K}$ equals $(\alpha-1)A$ in the notation of \eqref{eq:A-E}) gives
+\begin{equation}\label{eq:psi-derivative}
+ A'(t)=-\psi_\alpha'(t)=\frac{\alpha t}{D_n(t^2)}.
+\end{equation}
+At $\alpha=3/2$ one has the algebraic form $D_{1/2}(z)=\bigl(1+z+\sqrt{1-z}\bigr)/2$.
+
+\begin{lemma}[Riccati facts; \cite{Dossier,Kripner}]\label{lem:Riccati}
+For $-1<n<1$, $C_n$ satisfies
+\begin{equation}\label{eq:Riccati}
+ 2z(1-z)C_n'=(1-z)C_n-C_n^2+n^2z,
+\end{equation}
+and on $0<z<1$
+\begin{equation}\label{eq:C-signs}
+ C_n'<0,\qquad C_n''<0,\qquad C_n'''<0 .
+\end{equation}
+Moreover $C_n(z)>|n|$, so $D_n>0$ on $[0,1)$, and
+\begin{equation}\label{eq:D-edge}
+ D_n(0)=1,\qquad D_n'(0)=\frac{n^2+3n-1}{3}<1 .
+\end{equation}
+The slope $D_n'(0)$ is positive exactly when $n>n_{\mathrm c}$. For $0<n<1$, $D_n'(z)\to-\infty$ and $D_n(z)\to2n$ as $z\uparrow1$.
+\end{lemma}
+
+\begin{proof}
+With $T=\tanh(n\artanh\sqrt z)$ one has $C_n=n\sqrt z/T$ and $dT/d\sqrt z=n(1-T^2)/(1-z)$; substitution gives \eqref{eq:Riccati}. Its Taylor expansion is
+\begin{equation}\label{eq:C-series}
+ C_n(z)=1+\frac{n^2-1}{3}z-\frac{(n^2-1)(n^2-4)}{45}z^2
+ +\frac{(n^2-1)(n^2-4)(2n^2-11)}{945}z^3+O(z^4),
+\end{equation}
+so the first three derivatives at zero are negative when $|n|<1$. Differentiating \eqref{eq:Riccati} twice and three times gives
+\begin{align}
+ 2z(1-z)C_n'''&=(-3+7z-2C_n)C_n''+2C_n'(1-C_n'),\label{eq:R2}\\
+ 2z(1-z)C_n''''&=(-5+11z-2C_n)C_n'''+(9-6C_n')C_n''.\label{eq:R3}
+\end{align}
+Suppose $C_n''$ had a first zero $z_0\in(0,1)$. Then $C_n'<0$ on $(0,z_0]$, and \eqref{eq:R2} gives $C_n'''(z_0)<0$, whereas a function rising to zero from negative values has nonnegative derivative there. Hence $C_n''<0$ and therefore $C_n'<0$. At a first zero of $C_n'''$ the right side of \eqref{eq:R3} is $(9-6C_n')C_n''<0$, the same contradiction; hence $C_n'''<0$. (The series supplies an initial interval of negativity, and continuity supplies a first zero before any nonnegative value.) For $C_n>|n|$, put $\sqrt z=\tanh\tau$; for $0<|n|<1$, $\coth(|n|\tau)>\coth\tau=1/\sqrt z$, and $C_0>0$ directly. Thus $D_n=C_n+nz>|n|(1-z)\ge0$ for $n<0$, and $D_n>0$ trivially for $n\ge0$. The slope formula follows from \eqref{eq:C-series}; $n^2+3n-1<3$ for $n<1$, and $n^2+3n-1>0$ exactly for $n>n_{\mathrm c}$. Finally, for $0<n<1$ write $r=(1-\sqrt z)/(1+\sqrt z)$, so $T=(1-r^n)/(1+r^n)$ and $dT/d\sqrt z=4nr^{n-1}/\bigl((1+\sqrt z)^2(1+r^n)^2\bigr)\to+\infty$ as $z\uparrow1$; differentiating $C_n=n\sqrt z/T$ shows $C_n'\to-\infty$, and $C_n\to n$, so $D_n\to2n$.
+\end{proof}
+
+The Riccati equation and the sign of $C_n''$ are in \cite{Dossier}, for $-1<n<1$; the sign of $C_n'''$ and the boundary limit are in \cite[Section~8]{Kripner}, for $0<n<1$, and the sign of $C_n'''$ for $-1<n\le0$ follows because $C_n$ is even in $n$. We also use the following shape property, proved in \cite[Theorem~8.1 and its proof]{Kripner}; we include the short argument.
+
+\begin{lemma}[One-valley elasticity; \cite{Kripner}]\label{lem:elasticity}
+Let $\ac<\alpha<2$. There is $t_0\in(0,1)$ such that $E$ is strictly decreasing on $(0,t_0)$ and strictly increasing on $(t_0,1)$. It extends continuously to $[0,1]$ with
+\[
+ E(0)=2,\qquad E(1)=\frac{\alpha}{2(\alpha-1)L}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $D=D_n$ and $q(z)=zD'(z)/D(z)$. Then $q'=N/D^2$ with $N=DD'+zDD''-zD'^2$, and $N'=D''(2D-zD')+zDD'''<0$, because concavity gives $D-zD'\ge D(0)=1$. Since $N(0)=D'(0)>0$ and $N=zDD''<0$ at the zero of $D'$, $q$ increases and then decreases. By \eqref{eq:psi-derivative}, $\Lambda(t):=1+tA''(t)/A'(t)=2-2q(t^2)$ decreases and then increases, and $\Lambda\to+\infty$ at $t=1$. Since $(tA')'=A'\Lambda$ and $A(0)=0$,
+\[
+ E(t)=\frac{\int_0^tA'(u)\Lambda(u)\,du}{\int_0^tA'(u)\,du},\qquad
+ E'(t)=\frac{A'(t)}{A(t)}\bigl(\Lambda(t)-E(t)\bigr).
+\]
+While $\Lambda$ decreases, its weighted average exceeds its current value, so $E'<0$. Afterwards $\Phi:=\Lambda A-tA'$ satisfies $\Phi'=\Lambda'A>0$, is negative at the turning point of $\Lambda$ and tends to $+\infty$, since $A(1)=L$ and $A'(1)=\alpha/(2n)$ are finite; so $\Phi$, and with it $E'$, changes sign exactly once. The endpoint values follow from $A(t)=\alpha t^2/2+O(t^4)$ and from $A'(1)/A(1)$.
+\end{proof}
+
+\section{A quotient-concavity lemma}\label{sec:quotient}
+This section proves the analytic lemma on which everything else rests: a ratio $D(z)/D(cz)$ of a suitably concave function is itself concave.
+
+\begin{lemma}\label{lem:quotient}
+Let $D$ be positive and three times continuously differentiable on $[0,1)$ with
+\begin{equation}\label{eq:D-assumptions}
+ D(0)=1,\qquad D'(0)\le1,\qquad D''<0,\qquad D'''\le0 .
+\end{equation}
+For every $0<c<1$ the function $R_c(z)=D(z)/D(cz)$ is strictly concave on $(0,1)$.
+\end{lemma}
+
+\begin{proof}
+Fix $b\in(0,1)$, put $a=cb$ and abbreviate
+\begin{gather*}
+ A_0=D(a),\quad B_0=D(b),\quad R=B_0/A_0,\\
+ q=D'(a),\quad p=D'(b),\quad s=D''(a),\quad r=D''(b).
+\end{gather*}
+Since $D'''\le0$ and $b>a$, $r\le s<0$. Concavity gives $A_0=D(cb+(1-c)\cdot0)\ge cB_0+(1-c)>cB_0$, so $cR<1$. With $\Delta=p-cRq$, direct differentiation gives
+\begin{equation}\label{eq:R-second}
+ R_c''(b)=\frac1{A_0}\Bigl(r-c^2Rs-\frac{2cq}{A_0}\Delta\Bigr).
+\end{equation}
+Because $s\ge r$ and $c^2R<1$, we have $r-c^2Rs\le r(1-c^2R)<0$.
+
+If $q\le0$, then $p\le q$, $B_0\le A_0$ and $R\le1$, so $\Delta\le q(1-cR)\le0$ and $q\Delta\ge0$; the bracket in \eqref{eq:R-second} is negative.
+
+If $q>0$, monotonicity of $D''$ gives $p-q=\int_a^bD''\ge(b-a)r$, hence $\Delta=(p-q)+(1-cR)q\ge(b-a)r$ and
+\begin{equation}\label{eq:R-bound}
+ r-c^2Rs-\frac{2cq}{A_0}\Delta\le r\Bigl(1-c^2R-\frac{2c(b-a)q}{A_0}\Bigr).
+\end{equation}
+Put $u=(b-a)q/A_0$. Concavity gives $B_0\le A_0+(b-a)q$, so $R\le1+u$, and $1=D(0)\le A_0-aq$. Since $0<q\le D'(0)\le1$, we get $q/A_0\le q/(1+aq)\le1/(1+a)$ and $u\le(1-c)b/(1+cb)$. Therefore
+\begin{align}
+ 1-c^2R-2cu&\ge1-c^2-c(c+2)u\notag\\
+ &\ge\frac{(1-c)(1+c-cb)}{1+cb}>0,\label{eq:positive-remainder}
+\end{align}
+and since $r<0$, \eqref{eq:R-bound} gives $R_c''(b)<0$.
+\end{proof}
+
+By Lemma~\ref{lem:Riccati}, $D_n$ satisfies \eqref{eq:D-assumptions} for every $-1<n<1$.
+
+\section{Averaging preserves one inflection}\label{sec:mixture}
+This section shows that the convex-then-concave shape of $G_\alpha$ in one variable survives averaging over any law of the other variable, and records the regularity needed later.
+
+\begin{theorem}\label{thm:mixture}
+Let $W$ be a random variable on $[0,1]$ and
+\begin{equation}\label{eq:F}
+ F(x)=\Ex\,\psi_\alpha\bigl(W\,t_\alpha(x)\bigr),\qquad 0\le x\le L .
+\end{equation}
+\begin{enumerate}[label=(\alph*)]
+ \item If $\ac<\alpha<2$ and $\Pp(0<W<1)>0$, there is a unique $x_*\in(0,L)$ such that $F$ is strictly convex on $(0,x_*)$ and strictly concave on $(x_*,L)$. Moreover $F\in C^1([0,L])\cap C^2((0,L))$.
+ \item If $0<\alpha\le\ac$, $F$ is convex on $[0,L]$.
+ \item If $W$ is supported on $\{0,1\}$, $F$ is affine.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $D=D_n$, $z=t_\alpha(x)^2$ and $c=W^2$. By \eqref{eq:psi-derivative} and the chain rule,
+\begin{equation}\label{eq:F-derivatives}
+ F'(x)=M(z):=\Ex\Bigl[c\,\frac{D(z)}{D(cz)}\Bigr],\qquad
+ F''(x)=-\frac{2D(z)}{\alpha}\,M'(z).
+\end{equation}
+Differentiation under the expectation is valid on compact subintervals of $0<z<1$, because the integrand and its $z$-derivatives are continuous in $(c,z)\in[0,1]\times[0,1-\delta]$. Values $c=0$ and $c=1$ contribute $0$ and the constant $\Pp(c=1)$ to $M$. Since $z$ decreases as $x$ increases, the sign of $F''$ at $x$ is the sign of $M'$ at $z$, and small $z$ corresponds to $x$ near $L$.
+
+(a) By Lemma~\ref{lem:quotient}, $R_c=D(\cdot)/D(c\,\cdot)$ is strictly concave for $0<c<1$, so $M$ is strictly concave and $M'$ strictly decreasing. At zero, $R_c'(0)=D'(0)(1-c)$, so
+\begin{equation}\label{eq:M-at-zero}
+ M'(0)=D'(0)\,\Ex[c(1-c)]>0
+\end{equation}
+by Lemma~\ref{lem:Riccati}. Next, $M'(z)\to-\infty$ as $z\uparrow1$. Choose $\delta>0$ with $\Pp(\delta\le c\le1-\delta)>0$. For such $c$,
+\[
+ R_c'(z)=\frac{D'(z)}{D(cz)}-\frac{cD(z)D'(cz)}{D(cz)^2}\longrightarrow-\infty
+\]
+uniformly, because $D'(z)\to-\infty$ while $D(cz)$, $D(z)$ and $D'(cz)$ stay bounded. For the remaining values of $c$, concavity gives $cR_c'(z)\le cR_c'(0)\le D'(0)$. Hence $M'(z)\to-\infty$. So $M'$ has exactly one zero $z_*$, and $x_*=\psi_\alpha(\sqrt{z_*})$ has the stated property.
+
+For regularity, $F\in C^2((0,L))$ by the above. At $x=L$ ($z=0$) the integrand is analytic. At $x=0$ ($z=1$), concavity gives $D(cz)\ge cD(z)+(1-c)$, so $0\le cD(z)/D(cz)\le1$; by dominated convergence $M$ extends continuously to $z=1$, with $M(1)=\Ex[c\,D(1)/D(c)]$ and $D(1)=2n$. Thus $F'$ is continuous on $[0,L]$.
+
+(b) Now $-1<n\le n_{\mathrm c}$, so $D'(0)\le0$. For $0<c<1$, Lemma~\ref{lem:quotient} gives $R_c'(z)\le R_c'(0)=D'(0)(1-c)\le0$, so $M'\le0$ and $F''\ge0$ on $(0,L)$. ($\alpha=1$ is included, with $n=0$.) Continuity extends convexity to $[0,L]$.
+
+(c) If $W\in\{0,1\}$, then $F(x)=\Pp(W=0)L+\Pp(W=1)x$.
+\end{proof}
+
+\begin{remark}
+A mixture of functions that each change curvature once can change curvature several times. The quotient lemma is what makes the present family stable under averaging, and this is the step that a scalar curvature statement for fixed $y$ does not provide.
+\end{remark}
+
+\begin{remark}[How small the convex part becomes]\label{rem:scale}
+For $y=L/2$ the inflection point $x_*$ of $x\mapsto G_\alpha(x,y)$ moves rapidly towards zero as $\alpha\uparrow2$. A 320-digit computation (script \texttt{numerics.py}) gives $x_*/L\approx0.80$, $0.39$, $0.10$, $1.2\times10^{-3}$, $3.0\times10^{-6}$ and $4.1\times10^{-14}$ at $\alpha=1.35$, $1.5$, $1.7$, $1.9$, $1.95$ and $1.98$. The convex part therefore concerns very reliable channels when $\alpha$ is close to $2$, which explains why double-precision tests (and the numerics behind \cite[Lemma IV.16]{Hirche}) fail to detect the convex part there.
+\end{remark}
+
+\section{Envelopes and the extremal channel shapes}\label{sec:envelopes}
+This section proves Theorems~\ref{thm:main} and~\ref{thm:m}. The idea is classical for moment-constrained problems: when the mean of a profile is fixed, the best value of $\Ex F(U)$ is given by the convex or concave envelope of $F$, and for a function with one inflection these envelopes are attained by two-point laws.
+
+\begin{lemma}\label{lem:envelope}
+Let $F\in C^1([0,L])\cap C^2((0,L))$ and $x_0\in(0,L)$ with $F''>0$ on $(0,x_0)$ and $F''<0$ on $(x_0,L)$. For each $x\in[0,L]$:
+\begin{enumerate}[label=(\alph*)]
+ \item a minimiser of $\Ex F(U)$ over laws on $[0,L]$ with $\Ex U=x$ can be chosen with support $\{a,L\}$ for some $a\le x$, and if $x\in(x_0,L)$ the minimum is strictly smaller than $F(x)$;
+ \item a maximiser can be chosen with support $\{0,b\}$ for some $b\ge x$, and if $x\in(0,x_0)$ the maximum is strictly larger than $F(x)$.
+\end{enumerate}
+If $F$ is affine, every law with mean $x$ gives the same value.
+\end{lemma}
+
+\begin{proof}
+(a) Let $g(a)=(L-a)F'(a)+F(a)-F(L)$, the gap at $L$ between the tangent line at $a$ and $F$. Then $g'(a)=(L-a)F''(a)$, so $g$ increases on $(0,x_0)$ and decreases on $(x_0,L)$; since $g(L)=0$, $g(x_0)>0$.
+
+If $g(0)\ge0$, then $F'(0)$ is at least the slope $m$ of the chord from $(0,F(0))$ to $(L,F(L))$. The function $F-\text{chord}$ vanishes at both ends, and its derivative $F'-m$ starts nonnegative, increases on $(0,x_0)$ and then decreases. So $F-\text{chord}$ increases and then decreases, and is strictly positive on $(0,L)$. The lower convex envelope is this chord, attained by the law on $\{0,L\}$ (take $a=0$); in this case put $a_*=0$.
+
+If $g(0)<0$, there is a unique $a_*\in(0,x_0)$ with $g(a_*)=0$: the tangent at $a_*$ passes through $(L,F(L))$. On $[a_*,L]$, $F$ minus this line has derivative $F'-F'(a_*)$, which increases on $(a_*,x_0)$ and then decreases; so $F$ minus the line increases and then decreases, vanishes at $a_*$ and $L$, and is strictly positive on $(a_*,L)$. The function equal to $F$ on $[0,a_*]$ and to the line on $[a_*,L]$ is convex, lies below $F$, and lies above every convex minorant (each lies below its chord on $[a_*,L]$). It is therefore the lower convex envelope. For $x\le a_*$ the point mass at $x$ is optimal; for $x>a_*$ the law on $\{a_*,L\}$ with mean $x$ is optimal.
+
+In both cases the envelope is strictly below $F$ on $(a_*,L)\supseteq(x_0,L)$, which proves the strict statement. (b) follows by applying (a) to $\widetilde F(y)=-F(L-y)$. The affine case is immediate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Laws on $[0,L]$ with a given mean form a weakly compact set and $G_\alpha$ is continuous, so the objective $\Ex G_\alpha(U,V)$ attains its minimum and maximum over pairs of such laws. Take a global minimiser $(\pi_1,\pi_2)$. With $\pi_2$ fixed, the objective as a function of the law of $U$ is $\Ex F(U)$ with $F$ as in \eqref{eq:F} and $W=t_\alpha(V)$ the bias of the second profile. By Theorem~\ref{thm:mixture}(a) and~(c), and Lemma~\ref{lem:envelope}, $\pi_1$ can be replaced by a law on some $\{a,L\}$ without increasing the objective; by global minimality the new pair is still a minimiser. Repeating with the roles exchanged replaces $\pi_2$ by a law on some $\{b,L\}$ and leaves the first law unchanged. The maximum is handled in the same way with upper envelopes.
+
+For profiles on $\{a,L\}$ and $\{b,L\}$ with means $x,y$, the probabilities of the non-erased values are $\lambda_1=(L-x)/(L-a)$ and $\lambda_2=(L-y)/(L-b)$. By \eqref{eq:G-endpoints}, every outcome with an erased component gives $L$, so
+\[
+ \Ex G_\alpha(U,V)=L-\lambda_1\lambda_2\bigl(L-G_\alpha(a,b)\bigr).
+\]
+Optimising over $a\le x$, $b\le y$ gives \eqref{eq:lower}; every such pair is feasible, so the formula is exact. For profiles on $\{0,a\}$ and $\{0,b\}$ the probabilities of the noisy values are $x/a$ and $y/b$, and \eqref{eq:G-endpoints} gives
+\[
+ \Ex G_\alpha(U,V)=x+y-xy\,\frac{a+b-G_\alpha(a,b)}{ab},
+\]
+which yields \eqref{eq:upper}. The constructions of Section~\ref{sec:setting} give finite observations and uniform bits. If $x=0$ the first profile vanishes and the output entropy is $y$; if $x=L$ the first profile equals $L$ and the output entropy is $L$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:m}]
+Fix all profiles but one. The product of the other biases is a random variable $W\in[0,1]$, and the objective is exactly $\Ex F(U)$ with $F$ from \eqref{eq:F}. Compactness gives a global optimiser, and Lemma~\ref{lem:envelope} applied to one coordinate at a time replaces each law by the asserted two-point form while keeping global optimality. For the minimum, all components are non-erased with probability $\prod_i(L-x_i)/(L-a_i)$, and otherwise the parity is uniform; this gives \eqref{eq:lower-m}. For the maximum, condition on the set $S$ of noisy components; its probability is the displayed product and the conditional output entropy is $G_{\alpha,S}(\mathbf a)$, which gives \eqref{eq:upper-m}. The boundary statements are as in the two-input case.
+\end{proof}
+
+\section{The finite candidate rule}\label{sec:candidates}
+This section proves Theorem~\ref{thm:candidates}, which reduces the minimum to finitely many scalar equations, and explains its relation to earlier work.
+
+Using \eqref{eq:G-bias}, $L-G_{\alpha,m}(\mathbf a)=A(\prod_it_i)$ and $L-a_i=A(t_i)$ with $t_i=t_\alpha(a_i)$; since $t_\alpha$ is decreasing, $0\le a_i\le x_i$ becomes $b_i\le t_i\le1$. This turns the maximum in \eqref{eq:lower-m} into that of $K_m$ in \eqref{eq:K-m}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:candidates}]
+$K_m$ is continuous and positive on the box, so it attains its maximum. Choose the face whose relative interior contains a maximiser. At a free coordinate,
+\begin{equation}\label{eq:K-stationarity}
+ \frac{\partial}{\partial t_i}\log K_m=\frac{E(\prod_jt_j)-E(t_i)}{t_i}=0 .
+\end{equation}
+Unless $k=1$ and $P=1$, the total product is strictly smaller than every free coordinate. Equality of $E$ at two strictly ordered arguments is impossible on either monotone branch of $E$ (Lemma~\ref{lem:elasticity}), so the product lies on the decreasing branch and every free coordinate on the increasing branch. As $E$ is injective there, all free coordinates share one value $s$, which proves \eqref{eq:scalar-candidate}.
+
+For uniqueness, let $\gamma(s)=E(Ps^k)-E(s)$. If $s\le t_0$ then $Ps^k<s\le t_0$ and $\gamma(s)>0$; if $Ps^k\ge t_0$ then $\gamma(s)<0$. In the remaining region $Ps^k<t_0<s$,
+\[
+ \gamma'(s)=kPs^{k-1}E'(Ps^k)-E'(s)<0,
+\]
+so $\gamma$ has at most one zero. If $k=1$ and $P=1$, numerator and varying denominator cancel and $K_m=L^{1-m}$ on that face. A maximiser on the boundary of the chosen face lies in a smaller face, which the enumeration also covers. For two inputs, the three vertices with a coordinate equal to one all give $1/L$, the two edges with a coordinate fixed at one are degenerate, and the remaining candidates are the vertex $(b_1,b_2)$, the two edges through it, and the diagonal of the open square.
+\end{proof}
+
+\begin{remark}[Relation to resampling noise]\label{rem:kripner}
+Kripner et al.\ \cite[Section~8]{Kripner} study the ratio $R_\rho(s)=F_{\mathrm K}(\rho s)/F_{\mathrm K}(s)$ with $F_{\mathrm K}(s)=\log\bigl(((1+s)^\alpha+(1-s)^\alpha)/2\bigr)=(\alpha-1)A(s)$. For two inputs with $t_2=b_2$ fixed, $K_2(\cdot,b_2)=R_{b_2}(\cdot)/A(b_2)$. Their Theorem~8.1 shows that $R_\rho$ has a unique maximiser on $(0,1]$, interior exactly when $E(\rho)<E(1)$, and the uniqueness argument for the edges above is theirs. The new parts of Theorem~\ref{thm:candidates} are the faces with two or more free coordinates and the use of the rule for the joint problem, which rests on Theorems~\ref{thm:main} and~\ref{thm:m}.
+\end{remark}
+
+The number of face patterns is exponential in $m$; no polynomial-time claim is made.
+
+\section{The phase diagram}\label{sec:phase}
+This section proves Theorem~\ref{thm:phase} and Corollary~\ref{cor:bec}. Throughout, when the second input is a pure BSC with bias $v\in(0,1)$, the function $F=G_\alpha(\cdot,y)$ with $y=\psi_\alpha(v)$ is \eqref{eq:F} with $W\equiv v$, and the BEC value $\Bbec(\cdot,y)$ is the chord of $F$ from $(0,y)$ to $(L,L)$.
+
+\begin{lemma}\label{lem:not-affine}
+For $\alpha\ne2\log2$ and small $t>0$, two BSCs with bias $t$ give
+\[
+ \Sbsc-\Bbec=\frac{A(t)^2}{L}-A(t^2)=\frac{\alpha(\alpha-2L)}{4L}\,t^4+O(t^6),
+\]
+where both are evaluated at $x=y=\psi_\alpha(t)$. In particular $G_\alpha(\cdot,y)$ is not affine for small $y$-bias, i.e.\ for $y$ close to $L$.
+\end{lemma}
+
+\begin{proof}
+$L-\Bbec(x,x)=(L-x)^2/L=A(t)^2/L$ and $L-\Sbsc(x,x)=A(t^2)$. The expansion $A(t)=\alpha t^2/2-\alpha(\alpha^2+\alpha-3)t^4/12+O(t^6)$ gives the claim. If $G_\alpha(\cdot,y)$ were affine, it would equal its chord, i.e.\ $\Sbsc(x,y)=\Bbec(x,y)$ for all $x$, which fails at $x=y$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:phase}]
+(a) For $\alpha\le\ac$, apply Theorem~\ref{thm:mixture}(b) with $W\equiv t_\alpha(y)$; for $\alpha\ge2$ concavity is proved in \cite{Dossier}; for $\ac<\alpha<2$ apply Theorem~\ref{thm:mixture}(a). A function that is both convex and concave is affine, which Lemma~\ref{lem:not-affine} excludes for $\alpha\ne2L$; since $\ac<2L<2$, the ``if and only if'' statements follow.
+
+(b) We use two facts repeatedly. First, if $F=G_\alpha(\cdot,y)$ is convex in $x$ for every $y$, then for any pair Jensen's inequality in each variable gives $\Ex G_\alpha(U,V)\ge G_\alpha(x,y)$, and the chord bound $G_\alpha(u,v)\le v+u(L-v)/L$ gives $\Ex G_\alpha(U,V)\le\Bbec(x,y)$; for concave $F$ both inequalities reverse. Second, a value of $\Ex F(U)$ obtained from some law with mean $x$, with the second input a pure BSC, is a feasible output.
+
+\emph{$\lo=\Sbsc$ iff $\alpha\le\ac$.} If $\alpha\le\ac$, use convexity. If $\ac<\alpha<2$, take $0<y<L$ and $x\in(x_*,L)$; Lemma~\ref{lem:envelope}(a) gives a law with mean $x$ and $\Ex F(U)<F(x)=\Sbsc(x,y)$. If $\alpha\ge2$, $F$ is concave and not affine, so $\Bbec(x,y)<\Sbsc(x,y)$ for some $x$.
+
+\emph{$\up=\Bbec$ iff $\alpha\le2L$.} If $\alpha\le\ac$, use convexity; if $\ac<\alpha\le2L$, use Corollary~\ref{cor:bec}. If $\alpha>2L$, Lemma~\ref{lem:not-affine} gives $\Sbsc>\Bbec$ for two BSCs with small bias.
+
+\emph{$\lo=\Bbec$ iff $\alpha\ge2$.} If $\alpha\ge2$, use concavity. If $\alpha\le\ac$, $F$ is convex and not affine, so $\Sbsc<\Bbec$ for some $x$. Let $\ac<\alpha<2$, let the second input be a BSC with bias $v$ and $y=\psi_\alpha(v)$, and let $g$ be the function in the proof of Lemma~\ref{lem:envelope}. Using $F(0)=y=L-A(v)$, $F(L)=L$ and, from \eqref{eq:F-derivatives} and \eqref{eq:psi-derivative},
+\[
+ F'(0)=v^2\frac{D_n(1)}{D_n(v^2)}=\frac{vA'(v)}{A'(1)},
+\]
+we get $g(0)=LF'(0)+F(0)-F(L)=A(v)\bigl(E(v)/E(1)-1\bigr)$, since $L=A(1)$. By Lemma~\ref{lem:elasticity}, $E(v)<E(1)$ for $v\in(t_0,1)$. Then $g(0)<0$ and the lower envelope of $F$ is convex, equals $F$ near $0$ and is not affine; a convex function that touches its endpoint chord at an interior point equals that chord, so the envelope is strictly below the chord $\Bbec(\cdot,y)$ on $(0,L)$. Hence $\lo(x,y)<\Bbec(x,y)$ for every $0<x<L$.
+
+\emph{$\up=\Sbsc$ iff $\alpha\ge2$.} If $\alpha\ge2$, use concavity. If $\alpha\le\ac$, $F$ is convex and not affine, so $\Bbec>\Sbsc$ for some $x$. If $\ac<\alpha<2$, take $0<y<L$ and $x\in(0,x_*)$; Lemma~\ref{lem:envelope}(b) gives $\up(x,y)>F(x)=\Sbsc(x,y)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:bec}]
+It suffices to prove the scalar inequality
+\begin{equation}\label{eq:scalar-bec}
+ G_\alpha(a,b)\le a+b-\frac{ab}{L}\qquad(0\le a,b\le L).
+\end{equation}
+Averaging over independent profiles then gives the two-input bound, and induction gives \eqref{eq:BEC-universal}: the first $m-1$ inputs combined form one binary/classical pair independent of the last, and $u\mapsto u+x_m-ux_m/L$ is nondecreasing. Independent BECs, with profiles on $\{0,L\}$, attain equality because the parity is uncertain exactly when some input is erased.
+
+For $\alpha\le\ac$, \eqref{eq:scalar-bec} is the chord bound for the convex function $G_\alpha(\cdot,b)$. Let $\ac<\alpha\le2L$ and $0<b<L$, and set $Q(a,b)=(a+b-G_\alpha(a,b))/(ab)$. Then
+\begin{equation}\label{eq:upper-row}
+ \frac{\partial Q}{\partial a}=\frac{k_b(a)}{a^2b},\qquad
+ k_b(a)=G_\alpha(a,b)-b-a\,\partial_aG_\alpha(a,b),\qquad
+ k_b'(a)=-a\,\partial_a^2G_\alpha(a,b).
+\end{equation}
+By Theorem~\ref{thm:phase}(a), $k_b$ decreases and then increases, and $k_b(0)=0$. Write $v=t_\alpha(b)$. By \eqref{eq:F-derivatives} at $z=0$, $\partial_aG_\alpha(L,b)=v^2$, so $k_b(L)=L-b-Lv^2=A(v)-Lv^2$. The derivative of $A(t)/t^2$ has the sign of $E(t)-2$; since $E(0)=2$ and $E$ has one valley, $A(t)/t^2$ has no interior maximum, and its endpoint values are $\alpha/2$ (as $t\downarrow0$) and $L$. For $\alpha\le2L$ this gives $A(t)\le Lt^2$, so $k_b(L)\le0$. Hence $k_b<0$ on $(0,L)$, $Q(\cdot,b)$ decreases, and $Q(a,b)\ge Q(L,b)=1/L$, which is \eqref{eq:scalar-bec}. Continuity covers the boundary. Necessity for $\alpha>2L$ is Lemma~\ref{lem:not-affine}.
+\end{proof}
+
+\begin{remark}[Hirche's numerical thresholds]
+Hirche's test \cite[Lemma IV.16, Remark IV.17]{Hirche} compares the BSC and BEC values for two copies of a BSC. For nearly useless channels (crossover $0.49$, small bias) it finds the BSC value larger for $\alpha>1.387$ and suggests $1.3863$ \cite[Remark IV.17]{Hirche}; Lemma~\ref{lem:not-affine} shows that the exact threshold is $2\log2=1.386294\ldots$. For nearly perfect channels (crossover $10^{-7}$) the opposite comparison holds up to about $1.95$; Remark~\ref{rem:scale} explains why it is hard to see numerically closer to $2$.
+\end{remark}
+
+The upper optimisation \eqref{eq:upper} also has a simple shape in each coordinate: by \eqref{eq:upper-row} and Theorem~\ref{thm:mixture}, $Q(\cdot,b)$ has at most one interior stationary point, necessarily a minimum. The simultaneous conditions $G_\alpha-b=a\,\partial_aG_\alpha$ and $G_\alpha-a=b\,\partial_bG_\alpha$ are not classified here, and no symmetry $a=b$ of upper optimisers is asserted.
+
+\section{A worked example at order 3/2}\label{sec:example}
+This section evaluates the bounds in one concrete case to show the size of the effects and how the candidate rule is used.
+
+Take $\alpha=3/2$ and $x=y=L/2$, so each input leaves half a bit of uncertainty. Here $h(p)=-2\log\bigl(p^{3/2}+(1-p)^{3/2}\bigr)$ and $D_{1/2}(z)=(1+z+\sqrt{1-z})/2$, so every quantity is elementary. The pure values are $\Bbec=3L/4$ and $\Sbsc=h(2p_0(1-p_0))$, where $h(p_0)=L/2$. All numbers below are produced by the script \texttt{verify.py} with 70-digit outward interval arithmetic; entropies are divided by $L$, i.e.\ given in bits.
+
+\paragraph{Exact minimum.} The bias of each input is $b=t_\alpha(L/2)=0.69785233139\ldots$. Theorem~\ref{thm:candidates} leaves four distinct candidate values of $L\cdot K_2$: the vertices with a coordinate one give $1$; the BSC vertex $(b,b)$ gives $0.9984163030$; each edge through $(b,b)$ has the unique root $s=0.9052900279$ of $E(bs)=E(s)$, with value $1.0053798834$; and the diagonal has the unique root $s=0.8558844731$ of $E(s^2)=E(s)$, with value $1.0069628398$. The roots are enclosed by sign-certified bisection, and their uniqueness is part of Theorem~\ref{thm:candidates}. The diagonal value is the largest, so
+\[
+ \lo(L/2,L/2)/L=1-\tfrac14\,L K_2(s,s)=0.7482592900465\ldots .
+\]
+A minimising channel for each input erases with probability $0.3226$ and otherwise acts as a BSC with crossover probability $0.0720578$ (output entropy $0.2619079$ bits).
+
+\paragraph{Separation from both pure channels.} The pure values are $\Bbec/L=0.75$ and $\Sbsc/L=0.7503959243$. On the upper side, a BSC with crossover probability $1/5$, used with probability $0.79881$ and otherwise replaced by a noiseless observation, gives $0.7511930968$ bits for both inputs. Simple fractions also suffice on the lower side: crossover $1/16$ mixed with erasure gives $0.7482942154$. Certified enclosures:
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Quantity (bits) & Lower endpoint & Upper endpoint\\
+\midrule
+Exact minimum $\lo$ & 0.748259290046 & 0.748259290047\\
+Witness, crossover $1/16$ with erasure & 0.748294215378 & 0.748294215379\\
+Pure BEC & \multicolumn{2}{c}{0.75 (exact)}\\
+Pure BSC & 0.750395924252 & 0.750395924253\\
+Witness, crossover $1/5$ with revelation & 0.751193096821 & 0.751193096823\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $\lo<\Bbec<\Sbsc<\up$ strictly at this input, consistent with Theorem~\ref{thm:phase} for $2\log2<3/2<2$. A floating-point minimisation of \eqref{eq:upper} (script \texttt{numerics.py}; not certified) gives $\up/L\approx0.75119312$ with $a=b\approx0.625119\,L$, just above the certified witness.
+
+\section{Discussion}\label{sec:discussion}
+This section states the scope of the results, comments on the direction of two inequalities in \cite{Hirche}, and lists open questions.
+
+\paragraph{Scope.} All observations are classical and the results concern Cachin's averaging \eqref{eq:Cachin}. Arimoto's and Hayashi's conditional entropies average inside a logarithm; their chain rules and quantum versions \cite{HGT} are different problems, and so are the pure-channel extremality results of \cite{HircheBISO}, which fix a Sibson/Arimoto capacity rather than the mean posterior entropy. In particular the mixed extremal channels found here do not contradict those results. The optimisations in Theorems~\ref{thm:main} and~\ref{thm:m} are exact but not in elementary closed form, and no consequence for coding rates is claimed.
+
+\paragraph{Direction of the inequalities.} By \eqref{eq:profile-reduction}, the direction of every bound follows from Jensen's inequality applied to an average, whatever the order: separate convexity gives the BSC value as a lower bound and the BEC value as an upper bound, and separate concavity reverses both. In arXiv:2004.14408v1 \cite{Hirche}, Eqs.~(79) and~(81) state the opposite directions for $\alpha>1$ (and the concave case is obtained there by exchanging them). These two displays should be read with the directions reversed; Eqs.~(80) and~(82), for $\alpha<1$, agree with Jensen. For example, at $\alpha=3$ (concave regime) and $x=y=L/2$, two BECs give $0.75$ bits, below the BSC value $0.7925$ bits, which is incompatible with a BSC lower bound. None of our arguments uses those displays.
+
+\paragraph{Related functions.} The function $\psi_\alpha(\sqrt{1-w})$ also governs R\'enyi-entropy monogamy and polygamy inequalities for multi-qubit entanglement \cite{KimSanders,Song}, where $w$ is a squared concurrence; it is in that line of work that the order $\ac$ appears in \cite{Song}. Those papers study single-variable convexity and subadditivity rather than averaged combining.
+
+\paragraph{Open questions.} (1) Classify the upper optimisers in \eqref{eq:upper}; numerically they are symmetric when $x=y$, but this is not proved. (2) Describe the transition curves in $(\alpha,x,y)$ between pure and mixed optimisers. (3) Decide whether a quotient-concavity argument applies to Arimoto's kernel in its mixed range \cite[Lemma IV.4]{Hirche}. (4) Extend the results to quantum side information.
+
+\paragraph{Verification and AI-use statement.} This paper was prepared with substantial assistance from AI systems. The proofs were checked line by line in independent AI-assisted reviews; they have not been refereed by human experts or formalised in a proof assistant. The supplementary script \texttt{verify.py} checks the Riccati identities, the Taylor coefficients, the algebraic remainder in \eqref{eq:positive-remainder}, the closed form at order $3/2$ and the expansion in Lemma~\ref{lem:not-affine} symbolically, and certifies the numbers of Section~\ref{sec:example} by outward interval arithmetic. The script \texttt{numerics.py} gives the numerical illustrations in Remark~\ref{rem:scale} and Section~\ref{sec:example} and floating-point sanity checks; it is not part of any proof.
+
+\begin{thebibliography}{10}
+\bibitem{Hirche}
+C.~Hirche.
+\newblock R\'enyi bounds on information combining.
+\newblock In \emph{2020 IEEE International Symposium on Information Theory (ISIT)}, pp.~2297--2302, 2020.
+\newblock \url{https://doi.org/10.1109/ISIT44484.2020.9174256}; preprint arXiv:2004.14408v1.
+
+\bibitem{HGT}
+C.~Hirche, X.~Guan and M.~Tomamichel.
+\newblock Chain rules for R\'enyi information combining.
+\newblock In \emph{2023 IEEE International Symposium on Information Theory (ISIT)}, pp.~204--209, 2023.
+\newblock \url{https://doi.org/10.1109/ISIT54713.2023.10206941}; preprint arXiv:2305.02589.
+
+\bibitem{HircheBISO}
+C.~Hirche.
+\newblock R\'enyi partial orders for BISO channels.
+\newblock Preprint arXiv:2508.19951v1, 2025.
+
+\bibitem{KimSanders}
+J.~S.~Kim and B.~C.~Sanders.
+\newblock Monogamy of multi-qubit entanglement using R\'enyi entropy.
+\newblock \emph{Journal of Physics A: Mathematical and Theoretical} 43(44):445305, 2010.
+\newblock \url{https://doi.org/10.1088/1751-8113/43/44/445305}; preprint arXiv:0911.5180.
+
+\bibitem{Kripner}
+M.~Kripner, V.~Rozho\v{n}, R.~\v{S}\'amal, M.~\v{S}indel\'a\v{r} and A.~Z\'ame\v{c}n\'ik.
+\newblock Least-atom extremizers for resampling noise.
+\newblock Hexagon preprint 2611.00051v1, 2026.
+\newblock \url{https://hexagonmath.org/pdf/2611.00051v1}.
+
+\bibitem{Song}
+W.~Song, J.~Zhou, M.~Yang, J.-L.~Zhao, D.-C.~Li, L.-H.~Zhang and Z.-L.~Cao.
+\newblock Polygamy relation for the R\'enyi-$\alpha$ entanglement of assistance in multi-qubit systems.
+\newblock Preprint arXiv:1703.02858v2, 2017; published in \emph{Quantum Information Processing} 18:26, 2019, \url{https://doi.org/10.1007/s11128-018-2143-z}.
+
+\bibitem{Dossier}
+trureturing project.
+\newblock Cachin R\'enyi information combining convexity and concavity.
+\newblock Research dossier, \url{https://www.trureturing.org/research/hirche-2020-cachin-renyi-information-combining-convexity/}, accessed 25 November 2026.
+
+\bibitem{WynerZiv}
+A.~D.~Wyner and J.~Ziv.
+\newblock A theorem on the entropy of certain binary sequences and applications--I.
+\newblock \emph{IEEE Transactions on Information Theory} 19(6):769--772, 1973.
+\newblock \url{https://doi.org/10.1109/TIT.1973.1055107}.
+\end{thebibliography}
+\end{document}

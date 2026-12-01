@@ -1,0 +1,93 @@
+{
+ "title": "Extremal channels for binary information combining under Cachin's Rényi entropy",
+ "description": "<p><strong>Unrefereed research candidate.</strong> Two independent bits are observed through noisy channels and a receiver wants their parity (sum modulo two), the basic check in belief-propagation and polar decoders. Knowing only how uncertain each channel leaves its own bit, how uncertain can the parity be, and which channels attain the extremes? For Shannon entropy the answer is classical (Mrs Gerber's lemma and its upper counterpart): the binary symmetric channel gives the least uncertainty and the binary erasure channel the most. Hirche asked the same question for R&eacute;nyi entropies. For Cachin's conditional R&eacute;nyi entropy of order &alpha; (the average of the posterior R&eacute;nyi entropies) the classical answer holds for &alpha; &le; (&radic;13&minus;1)/2 &asymp; 1.3028 and the two channels exchange roles for &alpha; &ge; 2 (trureturing research dossier; Song et al.; Kripner et al.). The range in between was open.</p><p><strong>Results.</strong> (1) For every order strictly between (&radic;13&minus;1)/2 and 2, every number of inputs and all prescribed input entropies, a minimum is attained by mixing a binary symmetric channel with complete erasure, and a maximum by mixing a binary symmetric channel with perfect revelation; the extremal values are exact low-dimensional optimisations. (2) The minimum reduces to comparing finitely many candidates, at most five for two inputs. (3) A complete phase diagram over all orders &alpha; &gt; 0: the symmetric channel is the minimiser exactly for &alpha; &le; 1.3028, the erasure channel is the maximiser exactly for &alpha; &le; 2 log 2 &asymp; 1.3863 (the threshold Hirche observed numerically), and the roles reverse exactly for &alpha; &ge; 2. (4) At order 3/2 with half a bit of uncertainty on each input, an interval-certified computation gives the exact minimum 0.74826 bits, below both the erasure value 0.75 and the symmetric value 0.7504; a mixture also beats both on the upper side (0.75119 bits). The key step is a concavity lemma for ratios D(z)/D(cz) of an auxiliary concave function, which shows that the single change of curvature of the combining function survives averaging over an arbitrary second channel.</p><p><strong>Limits.</strong> One conditional R&eacute;nyi entropy (Cachin's), classical side information and binary inputs only. The extremal values are exact optimisations, not closed formulas; the maximisers are not classified; no coding-rate consequence is claimed.</p><p><strong>Contents.</strong> The paper (LaTeX source and PDF), two Python scripts (verify.py: symbolic identities and 70-digit outward interval arithmetic with SymPy and mpmath; numerics.py: floating-point illustrations with declared tolerances, not part of any proof), their JSON outputs, the bibliography, a machine-readable index, a research-gate record, a prior-art record, a review summary, a replay receipt and SHA-256 sums.</p><p><strong>Assurance.</strong> Written proofs with symbolic and interval-arithmetic checks. Internal AI-assisted review only: a combined Claude review in five roles, a line-by-line proof audit by the lead, one revision round with extensions, and a re-review with a proof audit of the new proofs; clean replays. No Astra/Codex review took place. This is not peer review, independent reproduction or formal verification. Creator: Anonymous. Text CC0-1.0; code MIT.</p>",
+ "creators": [
+  {
+   "name": "Anonymous"
+  }
+ ],
+ "license": "cc-zero",
+ "version": "0.1.0-candidate",
+ "publication_date": "2026-12-01",
+ "keywords": [
+  "Rényi entropy",
+  "information combining",
+  "Mrs Gerber's lemma",
+  "conditional Rényi entropy",
+  "binary symmetric channel",
+  "binary erasure channel",
+  "extremal channels",
+  "interval arithmetic"
+ ],
+ "notes": "Code (*.py and the CI workflow) is MIT; prose, manuscript, data, results and records are CC0-1.0.",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/ipitchford/cachin-renyi-information-combining/tree/v0.1.0-candidate",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://evidencepress.org/releases/cachin-renyi-information-combining/",
+   "relation": "isDocumentedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.1109/isit44484.2020.9174256",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1109/isit54713.2023.10206941",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1088/1751-8113/43/44/445305",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/s11128-018-2143-z",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1109/tit.1973.1055107",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "arXiv:2004.14408",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:2305.02589",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:2508.19951",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:1703.02858",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "https://hexagonmath.org/pdf/2611.00051v1",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://www.trureturing.org/research/hirche-2020-cachin-renyi-information-combining-convexity/",
+   "relation": "references",
+   "scheme": "url"
+  }
+ ],
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "access_right": "open"
+}
